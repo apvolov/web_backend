@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина</title>
+    <link rel="stylesheet" href="/static/styles/population_style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <a href="/principalities" class="header-logo-link">
+                <img src="http://localhost:9000/rip/main_logo.png" class="header-logo">
+            </a>
+        </div>
+    </header>
+    
+    <main class="content-wrapper">
+        <div class="container">
+            <div class="researcher-selection">
+                <label for="researcher" class="researcher-label">Выберите исследователя:</label>
+                <select id="researcher" name="researcher" class="styled-select">
+                    <option value="1">В. Н. Татищев</option>
+                    <option value="2">Н. М. Карамзин</option>
+                    <option value="3">С. М. Соловьев</option>
+                </select>
+            </div>
+
+            <div class="population-list">
+                {{ $squares := .squares }}
+                {{ range .principalities }}
+                <div class="population-item">
+                    <img src="http://localhost:9000/rip/{{ .Image }}" class="pop-img">
+                    
+                    <div class="pop-grid">
+                        <span class="label-name">{{ .Name }}</span>
+                        <span class="label-square">Площадь (км²)</span>
+                        <div class="empty-cell"></div> <span class="label-years">Года: {{ .Year0 }}–{{ .Year1 }}</span>
+                        <input type="number" value="{{ index $squares .ID }}" class="area-input no-spinner">
+                        <div class="pop-actions">
+                            <button class="btn-action btn-save">Сохранить</button>
+                            <button class="btn-action btn-delete">Удалить</button>
+                        </div>
+                    </div>
+                </div>
+                {{ end }}
+            </div>
+        </div>
+    </main>
+</html>

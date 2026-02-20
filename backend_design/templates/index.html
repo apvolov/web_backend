@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Княжества</title>
+    <link rel="stylesheet" href="/static/styles/index_style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <a href="/principalities" class="header-logo-link">
+                <img src="http://localhost:9000/rip/main_logo.png" class="header-logo">
+            </a>
+        </div>
+    </header>
+    
+    <main class="content-wrapper">
+        <div class="container">
+            <div class="search-section">
+                <form action="/principalities" method="GET" class="search-form">
+                    <input type="text" 
+                        name="query" 
+                        placeholder="Поиск княжества..." 
+                        value="{{ .query }}" 
+                        class="search-input"
+                        autocomplete="off">
+                </form>
+            </div>
+
+            <div class="principalities-grid">
+                {{ range .principalities }}
+                <div class="card">
+                    <div class="card-image-container">
+                        <img src="http://localhost:9000/rip/{{ .Image }}" alt="{{ .Name }}" class="card-image">
+                    </div>
+                    <div class="card-info">
+                        <h2 class="card-title">{{ .Name }}</h2>
+                        <p class="card-years">{{ .Year0 }}–{{ .Year1 }}</p>
+                    </div>
+                    <div class="card-buttons">
+                        <a href="/principalities/{{ .ID }}" class="card-link btn-more">Подробнее</a>
+                        <button class="card-link btn-add" type="button">Добавить</button>
+                    </div>
+                </div>
+                {{ end }}
+            </div>
+        </div>
+    </main>
+
+    <a href="/population" class="floating-basket">
+        <img src="http://localhost:9000/rip/icon_basket.svg" alt="Корзина">
+        <span class="basket-count">{{ .principalitiesPopulation }}</span>
+    </a>
+</html>

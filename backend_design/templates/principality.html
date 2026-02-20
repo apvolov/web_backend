@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Княжество</title>
+    <link rel="stylesheet" href="/static/styles/principality_style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <a href="/principalities" class="header-logo-link">
+                <img src="http://localhost:9000/rip/main_logo.png" class="header-logo">
+            </a>
+        </div>
+    </header>
+    
+    <main class="content-wrapper">
+        <div class="container">
+            <section class="principality-detail">
+                <div class="detail-image-block">
+                    <img src="http://localhost:9000/rip/{{ .principality.Image }}" alt="{{ .principality.Name }}" class="detail-image">
+                </div>
+
+                <div class="detail-info-block">
+                    <h1 class="detail-title">{{ .principality.Name }}</h1>
+                    <p class="detail-years">Период существования: <span>{{ .principality.Year0 }}-{{ .principality.Year1 }}</span></p>
+                    <div class="detail-description">
+                        <h3>История и описание</h3>
+                        <p>{{ .principality.Description }}</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</html>
