@@ -1,0 +1,39 @@
+package handler
+
+import (
+	"db_structure/internal/app/repository"
+
+	"github.com/gin-gonic/gin"
+	"github.com/sirupsen/logrus"
+)
+
+type Handler struct {
+	Repository *repository.Repository
+}
+
+func NewHandler(r *repository.Repository) *Handler {
+	return &Handler{
+		Repository: r,
+	}
+}
+
+func (h *Handler) RegisterHandler(router *gin.Engine) {
+	router.GET("/principalities", h.GetPrincipalities)
+	router.GET("/principalities/:id", h.GetPrincipality)
+	router.GET("/population/:id", h.GetPopulation)
+	router.POST("/population/add_principality", h.AddPrincipalityToDraftPopulation)
+	router.POST("/population/delete", h.DeletePopulation)
+}
+
+func (h *Handler) RegisterStatic(router *gin.Engine) {
+	router.LoadHTMLGlob("templates/*")
+	router.Static("/static", "./resources")
+}
+
+func (h *Handler) errorHandler(ctx *gin.Context, errorStatusCode int, err error) {
+	logrus.Error(err.Error())
+	ctx.JSON(errorStatusCode, gin.H{
+		"status":      "error",
+		"description": err.Error(),
+	})
+}

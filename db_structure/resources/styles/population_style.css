@@ -1,0 +1,214 @@
+body {
+    background-color: #F2F5F5;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.main-header {
+    background-color: #FFFFFF;
+    padding: 20px 0;           /* Отступы сверху и снизу */
+    border-bottom: 2px solid #D2D2D2;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1700px;         /* Ограничиваем ширину контента */
+    margin: 0 auto;            /* Центрируем содержимое */
+    padding: 0 20px;           /* Отступ от краев на маленьких экранах */
+}
+
+.header-logo-link {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.header-logo {
+    height: 50px;       /* Задайте нужную высоту логотипа */
+    width: auto;        /* Ширина подстроится автоматически */
+    display: block;
+    transition: transform 0.2s ease; /* Добавим приятный эффект при наведении */
+}
+
+.header-logo:hover {
+    transform: scale(1.05); /* Логотип чуть увеличится при наведении */
+}
+
+.content-wrapper {
+    background-color: #FFFFFF; /* Белый фон контента */
+    min-height: calc(100vh - 70px); /* Растягиваем до низа экрана за вычетом высоты хедера */
+    max-width: 1400px; /* Совпадает с шириной хедера */
+    margin: 0 auto;    /* Центрируем */
+}
+
+.container {
+    padding: 40px 20px; /* Внутренние отступы, чтобы текст не прилипал к краям белого прямоугольника */
+}
+
+.researcher-selection {
+    margin-bottom: 40px;
+    padding: 25px;
+    background: #FFFFFF;
+    border-radius: 12px;
+    border: 1px solid #E0E0E0;
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Отступ между текстом и списком */
+}
+
+/* Стиль самой надписи */
+.researcher-label {
+    font-size: 20px;       /* Крупный размер */
+    color: #333;
+    font-family: inherit;
+}
+
+/* Стиль выпадающего списка */
+.styled-select {
+    padding: 10px 15px;
+    font-size: 18px;      /* Чтобы текст внутри списка тоже был читаемым */
+    font-weight: 500;
+    color: #333;
+    border-radius: 8px;
+    border: 2px solid #D2D2D2;
+    background-color: #fff;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+    min-width: 300px;     /* Ширина списка */
+}
+
+/* Эффект при клике на список */
+.styled-select:focus {
+    border-color: #C60033; /* Красная рамка при фокусе, как у инпутов */
+}
+
+/* Список княжеств */
+.population-item {
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 1px solid #E0E0E0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.pop-img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-right: 30px;
+}
+
+.pop-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; 
+    grid-template-rows: auto auto;
+    gap: 10px 20px;
+    align-items: center;
+    width: 100%;
+}
+
+.label-name {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+}
+
+.label-years {
+    font-size: 20px;
+    color: #333;
+}
+
+/* Увеличиваем надпись "Площадь (км²)" */
+.label-square {
+    font-size: 20px;      /* Было 18px */
+    color: #333;
+}
+
+.label-square, 
+.area-input {
+    justify-self: center;
+    text-align: center;
+}
+
+/* Прижимаем первую колонку к левому краю */
+.label-name, 
+.label-years {
+    justify-self: start;
+}
+
+/* Прижимаем третью колонку к правому краю */
+.pop-actions, 
+.empty-cell {
+    justify-self: end;
+}
+
+.pop-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.area-input {
+    width: 160px;
+    padding: 8px;
+    font-size: 18px;
+    border: 2px solid #C60033;
+    border-radius: 6px;
+    outline: none;
+}
+
+.no-spinner::-webkit-inner-spin-button, 
+.no-spinner::-webkit-outer-spin-button { 
+    -webkit-appearance: none; 
+    margin: 0; 
+}
+
+/* Кнопки */
+.btn-action {
+    padding: 10px 20px;
+    width: 150px;
+    border-radius: 20px;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+}
+
+.btn-save { background-color: #198C13; }
+.btn-delete { background-color: #C60033; }
+
+.btn-save:hover {background-color: #178011;}
+.btn-delete:hover {background-color: #a60239;}
+
+.population-controls {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #eee;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn-final {
+    padding: 12px 24px;
+    width: 250px;
+    border-radius: 20px;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+}
+
+.btn-submit {background-color: #198C13;}
+.btn-submit:hover {background-color: #178011;}
+
+.btn-danger {background-color: #C60033;}
+.btn-danger:hover {background-color: #a60239;}

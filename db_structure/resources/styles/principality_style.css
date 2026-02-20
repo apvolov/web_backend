@@ -1,0 +1,128 @@
+body {
+    background-color: #F2F5F5;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.main-header {
+    background-color: #FFFFFF;
+    padding: 20px 0;           /* Отступы сверху и снизу */
+    border-bottom: 2px solid #D2D2D2;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1700px;         /* Ограничиваем ширину контента */
+    margin: 0 auto;            /* Центрируем содержимое */
+    padding: 0 20px;           /* Отступ от краев на маленьких экранах */
+}
+
+.header-logo-link {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.header-logo {
+    height: 50px;       /* Задайте нужную высоту логотипа */
+    width: auto;        /* Ширина подстроится автоматически */
+    display: block;
+    transition: transform 0.2s ease; /* Добавим приятный эффект при наведении */
+}
+
+.header-logo:hover {
+    transform: scale(1.05); /* Логотип чуть увеличится при наведении */
+}
+
+.content-wrapper {
+    background-color: #FFFFFF; /* Белый фон контента */
+    min-height: calc(100vh - 70px); /* Растягиваем до низа экрана за вычетом высоты хедера */
+    max-width: 1400px; /* Совпадает с шириной хедера */
+    margin: 0 auto;    /* Центрируем */
+}
+
+.container {
+    padding: 40px 20px; /* Внутренние отступы, чтобы текст не прилипал к краям белого прямоугольника */
+}
+
+.principality-detail {
+    display: flex;
+    gap: 50px;          /* Расстояние между картинкой и текстом */
+    align-items: flex-start; /* Выравнивание по верхнему краю */
+}
+
+/* Блок с картинкой */
+.detail-image-block {
+    flex: 0 0 600px;    /* Фиксированная ширина колонки с картинкой */
+}
+
+.detail-image {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Блок с текстом */
+.detail-info-block {
+    flex: 1;            /* Занимает всё оставшееся пространство */
+}
+
+.detail-title {
+    font-size: 36px;
+    color: #C60033;
+    margin: 0 0 10px 0;
+}
+
+.detail-years {
+    font-size: 18px;
+    color: #333333;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #F2F5F5;
+    padding-bottom: 15px;
+}
+
+.detail-years span {
+    font-weight: bold;
+}
+
+.detail-description h3 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.detail-description p {
+    font-size: 22px;
+    line-height: 1.6;   /* Увеличиваем межстрочный интервал для читаемости */
+    color: #333333;
+}
+
+/* Кнопка назад */
+.back-button {
+    display: inline-block;
+    margin-top: 30px;
+    color: #C60033;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.back-button:hover {
+    color: #a60239;
+    text-decoration: underline;
+}
+
+/* Адаптивность: если экран узкий, картинка будет сверху, а текст снизу */
+@media (max-width: 900px) {
+    .principality-detail {
+        flex-direction: column;
+    }
+    .detail-image-block {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+}

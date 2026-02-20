@@ -1,0 +1,217 @@
+body {
+    background-color: #F2F5F5;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.main-header {
+    background-color: #FFFFFF;
+    padding: 20px 0;           /* Отступы сверху и снизу */
+    border-bottom: 2px solid #D2D2D2;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1700px;         /* Ограничиваем ширину контента */
+    margin: 0 auto;            /* Центрируем содержимое */
+    padding: 0 20px;           /* Отступ от краев на маленьких экранах */
+}
+
+.header-logo-link {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.header-logo {
+    height: 50px;       /* Задайте нужную высоту логотипа */
+    width: auto;        /* Ширина подстроится автоматически */
+    display: block;
+    transition: transform 0.2s ease; /* Добавим приятный эффект при наведении */
+}
+
+.header-logo:hover {
+    transform: scale(1.05); /* Логотип чуть увеличится при наведении */
+}
+
+.content-wrapper {
+    background-color: #FFFFFF; /* Белый фон контента */
+    min-height: calc(100vh - 70px); /* Растягиваем до низа экрана за вычетом высоты хедера */
+    max-width: 1400px; /* Совпадает с шириной хедера */
+    margin: 0 auto;    /* Центрируем */
+}
+
+.container {
+    padding: 40px 20px; /* Внутренние отступы, чтобы текст не прилипал к краям белого прямоугольника */
+}
+
+.search-section {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 40px;
+}
+
+.search-input {
+    background-color: #F2F5F5;
+    border: 1px solid #C60033;
+    padding: 6px 30px 6px 10px;
+    border-radius: 25px;
+    width: 250px;
+    outline: none;
+    font-size: 18px;
+    color: #333;
+    transition: all 0.3s ease; /* Плавный переход для всех эффектов */
+
+    background-image: url('http://localhost:9000/rip/icon_search.svg');
+    background-repeat: no-repeat;
+    background-position: right 6px center; /* Справа с отступом 15px, по центру вертикали */
+    background-size: 20px 20px;            /* Размер иконки */
+}
+
+.search-input:focus {
+    border-color: #C60033;
+    background-color: #FFFFFF;
+    box-shadow: 0 4px 10px rgba(198, 0, 51, 0.1);
+}
+
+/* Стили для текста-подсказки (placeholder) */
+.search-input::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+.principalities-grid {
+    display: grid;
+    /* Создаем 3 колонки одинаковой ширины (1fr) */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; /* Расстояние между карточками */
+    padding-top: 20px;
+}
+
+.card {
+    background: #F2F5F5;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #F2F5F5;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-1px); /* Эффект всплытия при наведении */
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+.card-image-container {
+    height: 200px; /* Фиксированная высота для всех картинок */
+    overflow: hidden;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Картинка заполнит блок, не деформируясь */
+}
+
+.card-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.card-title {
+    font-size: 22px;
+    margin: 0 0 10px 0;
+    color: #333333;
+}
+
+.card-years {
+    color: #666;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.card-buttons {
+    display: flex;
+    gap: 20px;          /* Расстояние между кнопками */
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.card-link {
+    width: 150px;            /* Кнопки будут одинаковой ширины */
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 5px;  /* Немного уменьшим боковые отступы, чтобы влезло */
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-align: center;
+
+    border: none;
+    outline: none;
+    font-family: inherit;
+}
+
+/* Стили для кнопки "Подробнее" */
+.btn-more {
+    color: #FFFFFF;
+    font-size: 18px;
+    background: #C60033;
+}
+
+.btn-more:hover {
+    background-color: #a60239;
+}
+
+/* Стили для кнопки "Добавить" */
+.btn-add {
+    color: #FFFFFF;
+    font-size: 18px;
+    background: #C60033;
+}
+
+.btn-add:hover {
+    background-color: #a60239;
+}
+
+.floating-basket {
+    position: fixed;
+    bottom: 40px;
+    right: 70px;
+    display: inline-block;
+    z-index: 9999;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.floating-basket img {
+    width: 100px;       /* Увеличил размер, так как теперь нет фонового круга */
+    height: 100px;
+    display: block;
+}
+
+.basket-count {
+    position: absolute;
+    top: -5px;         /* Смещаем счетчик чуть выше иконки */
+    right: -9px;        /* И чуть правее */
+    background-color: #C60033;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.floating-basket:hover {
+    transform: scale(1.1);
+}
