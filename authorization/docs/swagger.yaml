@@ -1,0 +1,660 @@
+definitions:
+  ds.Principality:
+    properties:
+      description:
+        type: string
+      id:
+        type: integer
+      image:
+        type: string
+      is_delete:
+        type: boolean
+      name:
+        type: string
+      year0:
+        type: string
+      year1:
+        type: string
+    type: object
+  handler.EditAreaInput:
+    properties:
+      area:
+        example: 1200.5
+        type: number
+    type: object
+  handler.EditPopulationInput:
+    properties:
+      researcher_name:
+        example: Иван Иванов
+        type: string
+    type: object
+  handler.FinishPopulationInput:
+    properties:
+      status:
+        example: finished
+        type: string
+    type: object
+  handler.LoginResponse:
+    properties:
+      message:
+        example: успешный вход
+        type: string
+      user:
+        $ref: '#/definitions/serializer.UserJSON'
+    type: object
+  handler.ResponseError:
+    properties:
+      error:
+        example: описание ошибки
+        type: string
+    type: object
+  serializer.PrincipalityJSON:
+    properties:
+      description:
+        type: string
+      image_url:
+        type: string
+      name:
+        type: string
+      year0:
+        type: string
+      year1:
+        type: string
+    type: object
+  serializer.UserJSON:
+    properties:
+      login:
+        type: string
+      password:
+        type: string
+    type: object
+info:
+  contact: {}
+paths:
+  /api/population-principalities/{population_id}/{principality_id}/delete_principality:
+    delete:
+      description: Удаляет связь между конкретной заявкой и конкретным княжеством.
+      parameters:
+      - description: ID заявки
+        in: path
+        name: population_id
+        required: true
+        type: integer
+      - description: ID княжества
+        in: path
+        name: principality_id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Удалить княжество из заявки
+      tags:
+      - population-principalities
+  /api/population-principalities/{population_id}/{principality_id}/edit:
+    put:
+      consumes:
+      - application/json
+      description: Обновляет площадь (area) для конкретного княжества в рамках конкретной
+        заявки.
+      parameters:
+      - description: ID заявки
+        in: path
+        name: population_id
+        required: true
+        type: integer
+      - description: ID княжества
+        in: path
+        name: principality_id
+        required: true
+        type: integer
+      - description: Новая площадь
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.EditAreaInput'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Изменить параметры княжества в заявке
+      tags:
+      - population-principalities
+  /api/populations:
+    get:
+      consumes:
+      - application/json
+      description: Возвращает список всех заявок с фильтрацией по статусу и временному
+        интервалу. Включает логины пользователя/админа и количество княжеств с рассчитанной
+        популяцией.
+      parameters:
+      - description: 'Фильтр по статусу: ''deleted'', ''draft'', ''form'', ''finished'',
+          ''rejected'''
+        in: query
+        name: status
+        type: string
+      - description: 'Дата начала интервала (ISO8601, например: 2024-01-01T00:00:00Z)'
+        in: query
+        name: from
+        type: string
+      - description: Дата конца интервала (ISO8601)
+        in: query
+        name: to
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Список заявок с calculated_count
+          schema:
+            items:
+              additionalProperties: true
+              type: object
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Получить список заявок
+      tags:
+      - populations
+  /api/populations/{id}:
+    get:
+      description: Возвращает одну заявку и список привязанных к ней княжеств.
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 'Пример: {population: {}, principalities: []}'
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Получить детали заявки
+      tags:
+      - populations
+  /api/populations/{id}/delete:
+    delete:
+      description: Мягкое удаление заявки (перевод в статус deleted).
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Удалить заявку
+      tags:
+      - populations
+  /api/populations/{id}/edit:
+    put:
+      consumes:
+      - application/json
+      description: Изменяет имя исследователя в заявке.
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Новое имя
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.EditPopulationInput'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Редактировать заявку
+      tags:
+      - populations
+  /api/populations/{id}/finish:
+    put:
+      consumes:
+      - application/json
+      description: Действие доступно только модератору. Устанавливает финальный статус.
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Новый статус
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.FinishPopulationInput'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Завершить/отклонить заявку
+      tags:
+      - populations
+  /api/populations/{id}/form:
+    put:
+      description: Переводит заявку из черновика в статус формирования (отправка модератору).
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Сформировать заявку
+      tags:
+      - populations
+  /api/populations/draft:
+    get:
+      description: Ищет активную сессию через куку session_id и возвращает черновик
+        пользователя.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Получить текущую заявку
+      tags:
+      - populations
+  /api/principalities:
+    get:
+      consumes:
+      - application/json
+      description: Возвращает список всех княжеств, которые не помечены как удаленные.
+        Поддерживает фильтрацию по названию.
+      parameters:
+      - description: Фильтр по названию княжества (частичное совпадение)
+        in: query
+        name: name
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/ds.Principality'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Получить список княжеств
+      tags:
+      - principalities
+  /api/principalities/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Возвращает данные одного княжества по его ID. Если княжество помечено
+        как удаленное или не существует, возвращает 404.
+      parameters:
+      - description: ID княжества
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/ds.Principality'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Получить детальную информацию о княжестве
+      tags:
+      - principalities
+  /api/principalities/{id}/add-to-draft-population:
+    post:
+      consumes:
+      - application/json
+      description: Находит текущую заявку (Population) и создает связь с указанным
+        княжеством.
+      parameters:
+      - description: ID княжества
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: Успешно добавлено
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Добавить княжество в текущую заявку
+      tags:
+      - principalities
+  /api/principalities/{id}/delete:
+    delete:
+      description: Выполняет мягкое удаление записи (is_delete = true) и полностью
+        удаляет связанное изображение из хранилища MinIO.
+      parameters:
+      - description: ID княжества
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: Нет содержимого (успешное удаление)
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Удалить княжество
+      tags:
+      - principalities
+  /api/principalities/{id}/edit:
+    put:
+      consumes:
+      - application/json
+      description: Обновляет данные существующего княжества по его ID. Обновляются
+        только те поля, которые переданы в JSON.
+      parameters:
+      - description: ID княжества
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Новые данные княжества
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/serializer.PrincipalityJSON'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/ds.Principality'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Редактировать княжество
+      tags:
+      - principalities
+  /api/principalities/{id}/image:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Принимает файл изображения, генерирует уникальное имя через UUID,
+        сохраняет его в MinIO и обновляет ссылку в БД.
+      parameters:
+      - description: ID княжества
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Файл изображения (jpg/png)
+        in: formData
+        name: image
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Успешная загрузка
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Загрузить изображение для княжества
+      tags:
+      - principalities
+  /api/principalities/create:
+    post:
+      consumes:
+      - application/json
+      description: Добавляет новую запись о княжестве в базу данных. Поле Image инициализируется
+        пустым, IsDelete устанавливается в false.
+      parameters:
+      - description: Данные нового княжества
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/serializer.PrincipalityJSON'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/ds.Principality'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Создать новое княжество
+      tags:
+      - principalities
+  /api/users/login:
+    post:
+      consumes:
+      - application/json
+      description: Аутентификация и создание сессии в Redis
+      parameters:
+      - description: Логин и пароль
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/serializer.UserJSON'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.LoginResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Вход
+      tags:
+      - users
+  /api/users/logout:
+    post:
+      description: Удаление сессии из Redis и очистка куки
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 'message: успешный выход'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Выход
+      tags:
+      - users
+  /api/users/me:
+    get:
+      description: Получение данных текущего пользователя из сессии
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/serializer.UserJSON'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Личный кабинет
+      tags:
+      - users
+    put:
+      consumes:
+      - application/json
+      description: Обновляет данные текущего пользователя
+      parameters:
+      - description: Новые данные
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/serializer.UserJSON'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/serializer.UserJSON'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Редактирование профиля
+      tags:
+      - users
+  /api/users/register:
+    post:
+      consumes:
+      - application/json
+      description: Создает нового пользователя
+      parameters:
+      - description: Данные пользователя
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/serializer.UserJSON'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/serializer.UserJSON'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/handler.ResponseError'
+      summary: Регистрация
+      tags:
+      - users
+swagger: "2.0"
