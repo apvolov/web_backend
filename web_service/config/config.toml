@@ -1,0 +1,16 @@
+ServiceHost = "localhost"
+ServicePort = 8080
+
+[DB]
+Host = "localhost"
+Port = 5432
+User = "myuser"
+Password = "mypassword"
+Name = "mydb"
+
+[Minio]
+Endpoint = "localhost:9000"
+AccessKey = "minio"
+SecretKey = "minio124"
+UseSSL = false
+Bucket = "rip"
